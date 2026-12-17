@@ -1,33 +1,33 @@
 
 public class Message{
-    private int messageId;
-    private int senderId;
-    private int receiverId;
+    final private int MESSAGE_ID;
+    final private int SENDER_ID;
+    final private int RECEIVER_ID;
     private String content;
-    private long timestamp;
+    final private long TIME;
 
-    public Message(int messageId, int senderId, int receiverId, String content, long timestamp){
-        this.messageId = messageId;
-        this.senderId = senderId;
-        this.receiverId = receiverId;
+    public Message(int MESSAGE_ID, int SENDER_ID, int RECEIVER_ID, String content, long TIME){
+        this.MESSAGE_ID = MESSAGE_ID;
+        this.SENDER_ID = SENDER_ID;
+        this.RECEIVER_ID = RECEIVER_ID;
         this.content = content;
-        this.timestamp = timestamp;
+        this.TIME = TIME;
     }
-    public int getMessageId() {return messageId;}
+    public int getMESSAGE_ID() {return MESSAGE_ID;}
 
-    public int getSenderId() {
-        return senderId;
+    public int getSENDER_ID() {
+        return SENDER_ID;
     }
 
-    public int getReceiverId() {
-        return receiverId;
+    public int getRECEIVER_ID() {
+        return RECEIVER_ID;
     }
 
     public String getContent() {
         return content;
     }
 
-    public long getTimestamp() {
-        return timestamp;
+    public long getTIME() {
+        return TIME;
     }
 }
