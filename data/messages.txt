@@ -1,0 +1,2 @@
+# messages.txt - one message per line
+# Format: messageId|senderId|receiverId|timestamp|content

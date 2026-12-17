@@ -1,0 +1,2 @@
+# contacts.txt - one contact link per line
+# Format: userId|contactId
