@@ -104,9 +104,6 @@ public class User {
         return list;
     }
 
-    public HashMap<Integer, ArrayList<Message>> getReceivedMessages(){
-        return receivedMessages;
-    }
 
     // Message count
 
