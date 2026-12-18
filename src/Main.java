@@ -1,32 +1,32 @@
 public class Main {
     public static void main(String[] args) {
         AccountManager am = new AccountManager();
+        // Rofaida
+        User Rofaida = new User(1, "Rofaida", "Password");
+        Rofaida = am.register("Rofaida", "Password");
+        User Sara= am.register("Sara", "1234");
+         System.out.println(am.register("Rofaida", "Password"));//null
+        System.out.println(am.register("Menna", "123")); // user hash
+        System.out.println(am.login("Menna", "123") != null); // user
+        System.out.println(am.login("Menna", "123456")); // null
 
-        // بند 1: register / login
-        User ali  = am.register("Ali", "123");
-        User sara = am.register("Sara", "abc");
-        System.out.println(am.register("Ali", "x"));        // المفروض null (مكرر)
-        System.out.println(am.login("Ali", "123") != null); // المفروض true
-        System.out.println(am.login("Ali", "bad"));         // المفروض null
+        System.out.println(am.addContact(Rofaida, Sara.getID())); //false
 
-        // بند 2: add contact
-        System.out.println(am.addContact(sara, ali.getID())); // false (لسه مبعتلهاش)
+        Message m = new Message(1, Sara.getID(), Rofaida.getID(), "Hiii", System.currentTimeMillis());
+        Sara.pushSentMessage(m);
+        Rofaida.addReceivedMessage(m);
+        System.out.println(am.addContact(Rofaida, Sara.getID())); //true
+        System.out.println(m.getContent());
 
-        // محاكاة إرسال رسالة (لحد ما زميلك يخلص send)
-        Message m = new Message(1, ali.getID(), sara.getID(), "hi", System.currentTimeMillis());
-        ali.pushSentMessage(m);
-        sara.addReceivedMessage(m);
+        Rofaida.removeContact(Sara.getID());
+        System.out.println(Rofaida.getReceivedFrom(Sara.getID()).size());
 
-        System.out.println(am.addContact(sara, ali.getID())); // true
+        am.addContact(Rofaida, Sara.getID());
+        System.out.println(am.searchContact(Rofaida, "Sara").getUSERNAME());
+        am.searchContact(Rofaida, "Menna");
+        //
 
-        // بند 3: remove contact
-        System.out.println(sara.removeContact(ali.getID()));        // true
-        System.out.println(sara.getReceivedFrom(ali.getID()).size()); // 1 (الرسالة لسه موجودة)
-
-        // بند 6: search
-        am.addContact(sara, ali.getID());
-        User found = am.searchContact(sara, "ali");
-        System.out.println(found != null ? found.getUSERNAME() : "NOT FOUND"); // Ali
-        System.out.println(am.searchContact(sara, "zzz") == null ? "NOT FOUND" : "found"); // NOT FOUND
     }
+
+
 }

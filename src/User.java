@@ -94,7 +94,7 @@ public class User {
                 receivedMessages.remove(senderID);
             }
             receivedByID.remove(m.getMESSAGE_ID());  //fav     
-            favorites.remove(m.getMESSAGE_ID()) //fav
+            favorites.remove(m.getMESSAGE_ID()); //fav
             changeCount(senderID, -1);
         }
     }
