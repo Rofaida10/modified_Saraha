@@ -13,6 +13,9 @@ public class User {
     private ArrayDeque<Message> sentMessages = new ArrayDeque<>();
     private HashMap<Integer, ArrayList<Message>> receivedMessages = new HashMap<>();
     private HashMap< Integer, Integer> messageCounts = new HashMap<>();
+    private HashMap<Integer, Message> receivedByID = new HashMap<>(); //search for messageID
+    private Favorite favorites = new Favorite();    //objec t of fav
+   
 
     public User(int ID, String USERNAME, String password){
         this.ID = ID;
@@ -76,8 +79,10 @@ public class User {
         if (list == null){
             list = new ArrayList<>();
             receivedMessages.put(senderID, list);
+            
         }
         list.add(m);
+        receivedByID.put(m.getMESSAGE_ID(), m);  // fav getMessageID
         changeCount(senderID, +1);
     }
 
@@ -88,6 +93,8 @@ public class User {
             if (list.isEmpty()){
                 receivedMessages.remove(senderID);
             }
+            receivedByID.remove(m.getMESSAGE_ID());  //fav     
+            favorites.remove(m.getMESSAGE_ID()) //fav
             changeCount(senderID, -1);
         }
     }
