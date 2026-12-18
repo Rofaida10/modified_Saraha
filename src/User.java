@@ -16,8 +16,8 @@ public class User{
 
     private HashMap<Integer, User> contacts = new HashMap<>();
     private ArrayDeque<Message> sentMessages = new ArrayDeque<>();
-    private Hashmap<Integer, ArrayList<Message>> receivedMessages = new HashMap<>();
-    private HashMap< Integer, Integer> MessageCounts = new HashMap<>();
+    private HashMap<Integer, ArrayList<Message>> receivedMessages = new HashMap<>();
+    private HashMap< Integer, Integer> messageCounts = new HashMap<>();
 
     public User(int ID, String USERNAME, String password){
         this.ID = ID;
@@ -30,6 +30,8 @@ public class User{
     public int getID() {return ID;}
     public String getUSERNAME() { return USERNAME;}
     public String getPassword() { return password;}
+
+    // contacts
 
     public void addContact(User contact){
         contacts.put(contact.getID(), contact);
@@ -45,15 +47,85 @@ public class User{
     }
 
     public User getContact(int contactID){
-        return contact.get(contactID);
+        return contacts.get(contactID);
     }
+
     public HashMap<Integer, User> getContacts(){
         return contacts;
     }
 
+    // sent messages
+
     public void pushSentMessage(Message m){
         sentMessages.addLast(m);
-        changecount(m.getRECEIVER_ID(), +1);
+        changeCount(m.getRECEIVER_ID(), +1);
+    }
+
+    public Message popLastSentMessage(){
+        Message removed = sentMessages.pollLast();
+        if (removed != null){
+            changeCount(removed.getRECEIVER_ID(), -1);
+        }
+         return removed;
+    }
+
+    public ArrayDeque<Message> getSentMessages() {
+        return sentMessages;
+    }
+
+    // received messages
+
+    public void addReceivedMessage(Message m){
+        int senderID = m.getSENDER_ID();
+        ArrayList<Message> list = receivedMessages.get(senderID);
+        if (list == null){
+            list = new ArrayList<>();
+            receivedMessages.put(senderID, list);
+        }
+        list.add(m);
+        changeCount(senderID, +1);
+    }
+
+    public void removeReceivedMessage(Message m){
+        int senderID = m.getSENDER_ID();
+        ArrayList<Message> list = receivedMessages.get(senderID);
+        if (list != null && list.remove(m)){
+            if (list.isEmpty()){
+                receivedMessages.remove(senderID);
+            }
+            changeCount(senderID, -1);
+        }
+    }
+
+    public boolean hasReceivedFrom(int senderID){
+        return receivedMessages.containsKey(senderID);
+    }
+
+    public ArrayList<Message> getReceivedFrom(int senderID){
+        ArrayList<Message> list = receivedMessages.get(senderID);
+        if(list == null){
+            return new ArrayList<>();
+        }
+        return list;
+    }
+
+    public HashMap<Integer, ArrayList<Message>> getReceivedMessages(){
+        return receivedMessages;
+    }
+
+    // Message count
+
+    public int getMessageCount(int otherID){
+        return messageCounts.getOrDefault(otherID, 0);
+    }
+    private void changeCount(int otherID, int change){
+        int newCount = getMessageCount(otherID)+ change;
+        if (newCount<=0){
+            messageCounts.remove(otherID);
+        } else{
+            messageCounts.put(otherID, newCount);
+        }
     }
 }
+
 
