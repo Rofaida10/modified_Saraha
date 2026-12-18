@@ -22,6 +22,9 @@ public class Favorite {
         }
         return m;
     }
+     public void remove(int messageID) {
+        favMessages.remove(messageID); 
+    }
 
     public void viewAll() {
         if (favMessages.isEmpty()) {
