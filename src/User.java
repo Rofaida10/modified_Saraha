@@ -1,17 +1,12 @@
-/**
- * User.java
- * Represents one registered user of Modified-Saraha.
- * Holds the user's ID, username, password, and the set of contact IDs.
- * Shared class: its fields are agreed on by all three team members.
- */
+
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-public class User{
-    final private int ID;
-    final private String USERNAME;
+public class User {
+   private final int ID;
+   private final String USERNAME;
     private String password;
 
     private HashMap<Integer, User> contacts = new HashMap<>();
