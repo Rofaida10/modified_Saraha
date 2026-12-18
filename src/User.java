@@ -13,6 +13,9 @@ public class User {
     private ArrayDeque<Message> sentMessages = new ArrayDeque<>();
     private HashMap<Integer, ArrayList<Message>> receivedMessages = new HashMap<>();
     private HashMap< Integer, Integer> messageCounts = new HashMap<>();
+    private HashMap<Integer, Message> receivedByID = new HashMap<>(); 
+    private Favorite favorites = new Favorite();    
+   
 
     public User(int ID, String USERNAME, String password){
         this.ID = ID;
