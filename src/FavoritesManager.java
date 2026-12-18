@@ -12,7 +12,6 @@ public class Favorite {
         }
         favIDs.add(m.getMESSAGE_ID());
         favMessages.addLast(m);
-        System.out.println("Added to favorites");
     }
 
     public Message removeOldest() {
