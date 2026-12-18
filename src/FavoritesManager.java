@@ -22,9 +22,22 @@ public class Favorite {
         }
         return m;
     }
-     public void remove(int messageID) {
-        favMessages.remove(messageID); 
+    public void remove(int messageID) {
+    
+    if (!favIDs.contains(messageID)) {
+        System.out.println("Not found");
+        return;
     }
+
+    for (Message m : favMessages) {
+        if (m.getMESSAGE_ID() == messageID) {
+            favMessages.remove(m); 
+            favIDs.remove(messageID); 
+            System.out.println("Removed from favorites");
+            break;
+        }
+    }
+}
 
     public void viewAll() {
         if (favMessages.isEmpty()) {
