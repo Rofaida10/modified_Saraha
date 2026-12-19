@@ -60,4 +60,26 @@ public class AccountManager{
         return null;
         }
 
+    public ArrayList<User> getContactsSorted(User me) {
+    ArrayList<User> list = new ArrayList<>(me.getContacts().values());
+
+    for (int i = 0; i < list.size() - 1; i++) {
+
+        for (int j = 0; j < list.size() - 1 - i; j++) {
+            User first = list.get(j);
+            User second = list.get(j + 1);
+
+            int count1 = me.getMessageCount(first.getID());
+            int count2 = me.getMessageCount(second.getID());
+
+            if (count1 < count2) {          
+                list.set(j, second);
+                list.set(j + 1, first);
+              
+            }
+        }
+    }
+    return list;
+}
+
 }
