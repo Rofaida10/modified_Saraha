@@ -53,12 +53,12 @@ public class User {
     }
 
     // sent messages
-
+     //somaya
     public void pushSentMessage(Message m){
         sentMessages.addLast(m);
         changeCount(m.getRECEIVER_ID(), +1);
     }
-
+ //somaya
     public Message popLastSentMessage(){
         Message removed = sentMessages.pollLast();
         if (removed != null){
@@ -66,13 +66,13 @@ public class User {
         }
          return removed;
     }
-
+//somaya
     public ArrayDeque<Message> getSentMessages() {
         return sentMessages;
     }
 
     // received messages
-
+//somaya
     public void addReceivedMessage(Message m){
         int senderID = m.getSENDER_ID();
         ArrayList<Message> list = receivedMessages.get(senderID);
@@ -85,7 +85,7 @@ public class User {
         receivedByID.put(m.getMESSAGE_ID(), m);  // fav getMessageID
         changeCount(senderID, +1);
     }
-
+//somaya
     public void removeReceivedMessage(Message m){
         int senderID = m.getSENDER_ID();
         ArrayList<Message> list = receivedMessages.get(senderID);
@@ -98,11 +98,12 @@ public class User {
             changeCount(senderID, -1);
         }
     }
-
+//somaya
     public boolean hasReceivedFrom(int senderID){
+
         return receivedMessages.containsKey(senderID);
     }
-
+    //somaya
     public ArrayList<Message> getReceivedFrom(int senderID){
         ArrayList<Message> list = receivedMessages.get(senderID);
         if(list == null){
@@ -113,7 +114,7 @@ public class User {
 
 
     // Message count
-
+    //somaya
     public int getMessageCount(int otherID){
         return messageCounts.getOrDefault(otherID, 0);
     }
