@@ -1,3 +1,5 @@
+import java.util.HashMap;
+
 public class Main {
     public static void main(String[] args) {
         AccountManager am = new AccountManager();
@@ -41,7 +43,7 @@ public class Main {
         System.out.println("add message 3 again");
         fav.add(m3);
 
-        
+
         System.out.println("all favorites ");
         fav.viewAll();
 
@@ -52,7 +54,7 @@ public class Main {
         }
         fav.viewAll();
 
-        
+
         System.out.println(" remove message 3 ");
         fav.remove(3);
         fav.viewAll();
@@ -60,13 +62,30 @@ public class Main {
         System.out.println(" remove message 99 (does not exist)");
         fav.remove(99);
 
-    
+
         System.out.println("remove the last one ");
         fav.removeOldest();
         fav.viewAll();
 
+        //Somaya
+        HashMap<Integer, User> users = new HashMap<>();
+        users.put(1, new User(1, "ahmed", "123"));
+        users.put(2, new User(2, "mona", "123"));
 
+        MessageManager mm = new MessageManager(users);
+
+        mm.sendMessage(1, 2, "hello");
+        mm.sendMessage(1, 2, "bye");
+
+        System.out.println("view sent:");
+        mm.viewSentMessages(1);           // bye ثم hello
+
+        System.out.println("view received:");
+        mm.viewReceivedFromContact(2, 1); // hello ثم bye
+
+        System.out.println("undo:");
+        mm.undoLastSentMessage(1);        // bye تتمسح
+        mm.viewSentMessages(1);           // hello بس
+        mm.viewReceivedFromContact(2, 1); // hello بس
     }
-
-
 }
